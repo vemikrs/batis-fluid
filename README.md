@@ -16,12 +16,12 @@ fluent API、型安全性、externalized SQLサポートを提供します。
 
 ## インストール
 
-### Maven (v0.0.2 - 推奨)
+### Maven (v0.0.3 - 推奨)
 ```xml
 <dependency>
     <groupId>jp.vemi</groupId>
     <artifactId>batis-fluid-core</artifactId>
-    <version>0.0.2</version>
+    <version>0.0.3</version>
 </dependency>
 
 <!-- 必要な依存関係 -->
@@ -32,10 +32,10 @@ fluent API、型安全性、externalized SQLサポートを提供します。
 </dependency>
 ```
 
-### Gradle (v0.0.2 - 推奨)
+### Gradle (v0.0.3 - 推奨)
 ```groovy
 dependencies {
-    implementation 'jp.vemi:batis-fluid-core:0.0.2'
+    implementation 'jp.vemi:batis-fluid-core:0.0.3'
     
     // 必要な依存関係
     implementation 'org.mybatis:mybatis:3.5.15'
@@ -60,7 +60,7 @@ dependencies {
 
 ### スタンドアロンでの使用
 
-#### v0.0.2 (推奨)
+#### v0.0.3 (推奨)
 ```java
 SqlSessionFactory sqlSessionFactory = new SqlSessionFactoryBuilder()
     .build(Resources.getResourceAsStream("mybatis-config.xml"));
@@ -81,13 +81,13 @@ SBJdbcManager jdbcManager = new SBJdbcManager(sqlSessionFactory); // 非推奨
 
 Spring Frameworkと統合する場合は、以下の追加依存関係が必要です。
 
-### Maven (v0.0.2 - 推奨)
+### Maven (v0.0.3 - 推奨)
 ```xml
 <!-- BatisFluid Spring統合モジュール -->
 <dependency>
     <groupId>jp.vemi</groupId>
     <artifactId>batis-fluid-spring</artifactId>
-    <version>0.0.2</version>
+    <version>0.0.3</version>
 </dependency>
 
 <!-- Spring統合用の追加依存関係 -->
@@ -103,10 +103,10 @@ Spring Frameworkと統合する場合は、以下の追加依存関係が必要�
 </dependency>
 ```
 
-### Gradle (v0.0.2 - 推奨)
+### Gradle (v0.0.3 - 推奨)
 ```groovy
 // BatisFluid Spring統合モジュール
-implementation 'jp.vemi:batis-fluid-spring:0.0.2'
+implementation 'jp.vemi:batis-fluid-spring:0.0.3'
 
 // Spring統合用の追加依存関係
 implementation 'org.mybatis:mybatis-spring:3.0.3'
@@ -437,7 +437,7 @@ public class User {
 
 ### 設定ファイル
 
-#### v0.0.2 (推奨)
+#### v0.0.3 (推奨)
 `src/main/resources/batisfluid-optimistic-lock.properties` で制御方式を上書きできます。
 
 ```properties
