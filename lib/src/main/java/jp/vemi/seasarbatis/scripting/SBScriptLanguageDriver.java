@@ -10,13 +10,14 @@ import org.apache.ibatis.builder.StaticSqlSource;
 import org.apache.ibatis.mapping.BoundSql;
 import org.apache.ibatis.mapping.SqlSource;
 import org.apache.ibatis.parsing.XNode;
+import org.apache.ibatis.reflection.ParamNameResolver;
 import org.apache.ibatis.scripting.xmltags.XMLLanguageDriver;
 import org.apache.ibatis.session.Configuration;
 
 /**
  * SBScriptLanguageDriver は、カスタム SQL スクリプト領域を処理するための言語ドライバです。
  * <p>
- * マッパー初期化時に <script> の中身が空の場合は、実行時にパラメータ "_sql" から SQL を取得し、
+ * マッパーのSQLステートメント本文が空の場合は、実行時にパラメータ "_sql" から SQL を取得し、
  * StaticSqlSource 経由でパラメータマッピングを生成します。
  * </p>
  * 
@@ -27,9 +28,17 @@ public class SBScriptLanguageDriver extends XMLLanguageDriver {
 
     @Override
     public SqlSource createSqlSource(Configuration configuration, XNode script, Class<?> parameterType) {
+        return createSqlSource(configuration, script, parameterType, null);
+    }
+
+    // MyBatis 3.6 のXMLStatementBuilderは4引数版を直接呼ぶ。
+    @Override
+    public SqlSource createSqlSource(Configuration configuration, XNode script, Class<?> parameterType,
+            ParamNameResolver paramNameResolver) {
         try {
-            // <script> 要素内の SQL テキストを取得
-            String sql = script.getStringBody().trim();
+            // MyBatisの標準マッパーのSQL本文（空要素では null の場合もある）。
+            String body = script.getStringBody();
+            String sql = body == null ? "" : body.trim();
             // SQL テキストが空の場合は、実行時に '_sql' パラメータから取得する DeferredSqlSource を返す
             if (sql.isEmpty()) {
                 return new SBDeferredSqlSource(configuration);
