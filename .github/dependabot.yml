@@ -7,7 +7,7 @@ updates:
       interval: "daily"
       time: "09:00"
       timezone: "Asia/Tokyo"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 0
     groups:
       # Minor/Patch updates are grouped together
       minor-and-patch:
@@ -36,7 +36,7 @@ updates:
       interval: "daily"
       time: "09:00"
       timezone: "Asia/Tokyo"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       # Group all GitHub Actions updates together
       github-actions:
